@@ -65,20 +65,22 @@ In Claude Code, paste:
 ```
 Read context/output_templates/05_current_state_template.md
 
-Using Section 2 of my research sources (context/00_research_sources_template.md), fill this template.
+Read context/00_research_sources_template.md
 
-Answer only the question at the top of the file.
+Fill the template using Section 2 of my research sources.
 
-Mark gaps [OPEN QUESTION: ...]
+Replace all [PLACEHOLDERS] with real data from my research.
 
-Write the filled template to context/output_templates/05_current_state_FILLED.md
+Mark gaps as [OPEN QUESTION: ...]
+
+Save the filled template (overwrite the original file).
 ```
 
 Claude Code will:
 - Read the template structure
-- Pull data from your research sources
-- Organize it into the template sections
-- Save the filled version as a new file
+- Pull data from your research sources (Section 2)
+- Replace [PLACEHOLDERS] with specific customer names, numbers, dates
+- Save the filled template back to the same file
 
 ---
 
@@ -89,7 +91,7 @@ In Claude Code, paste:
 ```
 Read CLAUDE_INSTRUCTION.md
 
-Read context/output_templates/05_current_state_FILLED.md
+Read context/output_templates/05_current_state_template.md
 
 Generate a Gemini-ready slide spec for: Current State
 
