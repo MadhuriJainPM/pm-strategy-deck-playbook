@@ -25,9 +25,11 @@ Full CLI guide: `[ADD CLI GUIDE DOC LINK]` | Example slide: `[ADD SAMPLE SLIDE L
 ## What's in this repo
 
 - **context/** — 15 research templates (00–14). Fill these for your product.
+- **assets/** — Salesforce brand guidelines (colors, fonts, layouts)
 - **examples/whatsapp/** — Complete worked example showing the methodology from research through to final slide specs.
 - **CLAUDE_INSTRUCTION.md** — The single instruction to give Claude once your context files are filled.
 - **QUICK_START.md** — 45 minutes to your first slide.
+- **PATH_B_SETUP.md** — (Optional) Advanced setup for automated slide creation via Google Slides API
 
 No scripts, no dependencies. Just templates and instructions.
 

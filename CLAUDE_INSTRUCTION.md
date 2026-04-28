@@ -6,10 +6,11 @@ Copy this instruction and paste it to Claude once you have filled your context f
 
 ## The instruction
 
-Read all files in `context/` in this order:
+Read all files in this order:
 
 1. `context/00_research_sources_template.md` — your source inventory
-2. `context/[relevant context file]` — depends on which slide you're generating
+2. `context/output_templates/[relevant context file]` — depends on which slide
+3. `assets/brand_guide.md` — Salesforce brand guidelines
 
 Then generate a Gemini-ready slide spec for: **[SLIDE NAME]**
 
@@ -59,6 +60,12 @@ Use this structure:
 ```markdown
 # SLIDE TITLE
 [Declarative statement]
+
+## DESIGN NOTES (for Gemini)
+- Use Salesforce brand colors: Dark Blue (#032D60), Blue (#0B5CAB), Orange (#E69138)
+- Title: Avant Garde Demi SFDC, 26pt, bold
+- Body: Salesforce Sans, 20pt
+- 16:9 slide format
 
 ## CONTENT
 - Bullet 1 [specific, named, sourced]

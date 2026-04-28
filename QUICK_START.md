@@ -91,30 +91,69 @@ In Claude Code, paste:
 ```
 Read CLAUDE_INSTRUCTION.md
 
+Read assets/brand_guide.md
+
 Read context/output_templates/05_current_state_template.md
 
 Generate a Gemini-ready slide spec for: Current State
 
 Follow all rules in CLAUDE_INSTRUCTION.md
+
+Include Salesforce brand guidelines (colors, fonts) in the output.
 ```
 
 Claude Code will generate a structured `.md` file with:
 - Slide title (declarative statement)
+- Design notes (Salesforce colors, fonts)
 - 3-5 bullets with specific facts/numbers/customers
 - Speaker notes with sources
 
-**PATH A (manual):** Copy the generated `.md` → paste into Gemini in Google Slides → slide created
+---
 
-**PATH B (automated):** Add to your instruction:
-```
-After generating the spec, create the slide directly via Google Slides API using .claude/skills/gws-slides-creator/
-```
-→ Claude Code creates the slide in your Drive automatically  
-→ CLI guide: `[ADD LINK]`
+## Step 6 — Create the slide
+
+### PATH A: Manual (via Gemini) — Recommended for most users
+
+**What you need:**
+- Google Slides account
+- Gemini in Google Slides (available to most Google Workspace users)
+
+**Steps:**
+1. Copy the generated `.md` spec from Claude Code
+2. Open Google Slides
+3. Click **Gemini** → "Create slide from text"
+4. Paste the `.md` spec
+5. Gemini creates the slide with Salesforce branding
+
+**Done!** Your slide is created with correct colors and fonts.
 
 ---
 
-## Step 6 — Run the quality test (5 min)
+### PATH B: Automated (via Google Slides API) — For advanced users
+
+**⚠️ Requires technical configuration:**
+- Homebrew, Google Cloud CLI, Google Workspace CLI
+- Google Cloud project with Slides API enabled
+- Significant setup time (30-60 minutes)
+
+**Full setup guide:** https://docs.google.com/document/d/1BaHRbUlAbJNhT5KfMs0LwtbxtPTbsCNuC3kA6FaD3JU/edit?usp=sharing
+
+**Once setup is complete:**
+
+Add to your Claude Code instruction:
+```
+After generating the spec, create the slide directly via Google Slides API using .claude/skills/gws-slides-creator/
+```
+
+Claude Code creates the slide in your Drive automatically.
+
+---
+
+**Recommendation:** Start with PATH A. Only use PATH B if you need to generate 10+ slides programmatically.
+
+---
+
+## Step 7 — Run the quality test (5 min)
 
 The quality test is at the bottom of `CLAUDE_INSTRUCTION.md`.
 
