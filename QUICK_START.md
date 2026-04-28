@@ -2,23 +2,13 @@
 
 ## What you need
 
-- Claude.ai account (free tier works for Path A)
+- **Claude Code** (this guide is for Claude Code, not Claude.ai web)
 - Your product's Slack channels and Google Drive access
-- For Path B only: Claude Code installed + complete `[CLI guide]` first
+- Optional: Slackbot access to batch-fetch threads
 
 ---
 
-## Step 1 — Pick ONE slide to start (5 min)
-
-Open `context/` and pick the template that matches the slide you most need.
-
-**Recommendation:** Start with `05_current_state_template.md` — it's concrete, no strategic judgment required.
-
-Write one sentence at the top: **What must this slide answer?**
-
----
-
-## Step 2 — Fill your research sources (10 min)
+## Step 1 — Fill your research sources (15 min)
 
 Open `context/00_research_sources_template.md`
 
@@ -27,18 +17,25 @@ Fill **Section 1 only**:
 - 3-5 Google Drive doc names or folder paths
 - 3-5 public URLs (competitor sites, analyst reports, support docs)
 
-**Do not fill Section 2** — Claude does that next.
+**PRO TIP — Use Slackbot:**
+Instead of manually searching Slack, ask Slackbot:
+```
+Get me all threads, docs, and notes about [YOUR PRODUCT AREA] from #channel-name
+```
+Slackbot will return a summary. Copy the relevant URLs into Section 1.
+
+**Do not fill Section 2 yet** — Claude Code does that next.
 
 ---
 
-## Step 3 — Let Claude pull the research (10 min)
+## Step 2 — Let Claude Code pull the research (10 min)
 
-Open Claude. Paste:
+In Claude Code, paste:
 
 ```
-Read the sources in Section 1 of this file: [PASTE FILE CONTENTS]
+Read context/00_research_sources_template.md
 
-Search each source for content about [YOUR PRODUCT + TOPIC].
+Search the sources in Section 1 for content about [YOUR PRODUCT + TOPIC].
 
 Fill Section 2 with what you find.
 
@@ -47,39 +44,70 @@ For each finding: note the source name, date, and 2-sentence summary.
 Mark anything uncertain [VERIFY].
 ```
 
+Claude Code will search your Slack channels, Drive docs, and public URLs.
+
 Review what it found. Add anything it missed.
 
 ---
 
-## Step 4 — Fill your context file (5 min)
+## Step 3 — Pick ONE slide to start (2 min)
 
-Open the context template you chose in Step 1.
+Open `context/output_templates/` and pick the template that matches the slide you most need.
 
-Paste it to Claude:
+**Recommendation:** Start with `05_current_state_template.md` — it's concrete, no strategic judgment required.
+
+---
+
+## Step 4 — Let Claude Code fill your context file (5 min)
+
+In Claude Code, paste:
 
 ```
-Using Section 2 of my research sources, fill this template.
+Read context/output_templates/05_current_state_template.md
+
+Using Section 2 of my research sources (context/00_research_sources_template.md), fill this template.
 
 Answer only the question at the top of the file.
 
 Mark gaps [OPEN QUESTION: ...]
+
+Write the filled template to context/output_templates/05_current_state_FILLED.md
 ```
+
+Claude Code will:
+- Read the template structure
+- Pull data from your research sources
+- Organize it into the template sections
+- Save the filled version as a new file
 
 ---
 
 ## Step 5 — Generate the slide spec (10 min)
 
-Open `CLAUDE_INSTRUCTION.md`.
+In Claude Code, paste:
 
-Replace `[SLIDE NAME]` with your slide.
+```
+Read CLAUDE_INSTRUCTION.md
 
-Paste to Claude with your filled context file.
+Read context/output_templates/05_current_state_FILLED.md
 
-**PATH A:** Claude returns a `.md` file.  
-→ Open Google Slides → click Gemini → paste the `.md` → done.
+Generate a Gemini-ready slide spec for: Current State
 
-**PATH B:** Add "create via Google Slides API" to the instruction.  
-→ Claude Code creates the slide in your Drive automatically.  
+Follow all rules in CLAUDE_INSTRUCTION.md
+```
+
+Claude Code will generate a structured `.md` file with:
+- Slide title (declarative statement)
+- 3-5 bullets with specific facts/numbers/customers
+- Speaker notes with sources
+
+**PATH A (manual):** Copy the generated `.md` → paste into Gemini in Google Slides → slide created
+
+**PATH B (automated):** Add to your instruction:
+```
+After generating the spec, create the slide directly via Google Slides API using .claude/skills/gws-slides-creator/
+```
+→ Claude Code creates the slide in your Drive automatically  
 → CLI guide: `[ADD LINK]`
 
 ---
@@ -101,29 +129,48 @@ One iteration is usually enough.
 Context files carry over. **Research only happens once.**
 
 For the next slide:
-1. Open the relevant context template
-2. Fill it (Claude already has your research sources)
+1. Pick a template from `context/output_templates/`
+2. Ask Claude Code to fill it (it already has your research sources)
 3. Generate the spec
 4. Done
 
 ---
 
+## Folder structure clarification
+
+```
+context/
+├── 00_research_sources_template.md   ← YOU fill Section 1 (manually or via Slackbot)
+├── HOW_TO_USE.md                      ← Read this for template mapping
+└── output_templates/                  ← CLAUDE CODE fills these
+    ├── 01_market_opportunity_template.md
+    ├── 02_customer_problem_template.md
+    ├── 05_current_state_template.md
+    └── ... (14 templates total)
+```
+
+**Key distinction:**
+- `00_research_sources_template.md` = YOUR input (where to search)
+- `output_templates/*.md` = Claude Code's output (synthesized findings)
+
+---
+
 ## Troubleshooting
 
-**"Claude generated generic bullets"**  
-→ Your context file has category claims, not named examples.  
-→ Add: specific customer names, numbers, dates, quotes.
+**"Claude Code generated generic bullets"**  
+→ Your research sources (Section 2) have category claims, not named examples.  
+→ Add: specific customer names, numbers, dates, quotes to Section 2 first.
 
 **"The slide title sounds like every other company"**  
 → Your context file doesn't have a unique insight.  
-→ Look for: contradictions in your sources, customer loss stories, gaps you acknowledge.
+→ Look in your research for: contradictions, customer loss stories, gaps you acknowledge.
 
 **"Gemini can't parse the .md file"**  
-→ Claude added extra formatting.  
-→ Ask Claude: "Simplify the markdown — no nested bullets, no tables, just title + bullets + notes."
+→ Claude Code added extra formatting.  
+→ Ask: "Simplify the markdown — no nested bullets, no tables, just title + bullets + notes."
 
 **"I don't know which context file feeds which slide"**  
-→ See `context/HOW_TO_USE.md` for the mapping.
+→ Read `context/HOW_TO_USE.md` for the template-to-slide mapping.
 
 ---
 
