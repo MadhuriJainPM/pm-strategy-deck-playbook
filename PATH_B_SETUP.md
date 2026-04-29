@@ -2,6 +2,8 @@
 
 ⚠️ **Warning:** This setup requires significant technical configuration. Most users should use PATH A (Gemini) instead.
 
+**Full detailed guide:** https://docs.google.com/document/d/1BaHRbUlAbJNhT5KfMs0LwtbxtPTbsCNuC3kA6FaD3JU/edit?tab=t.0
+
 **Time to complete:** 30-60 minutes  
 **Skill level:** Comfortable with command line, API configuration
 

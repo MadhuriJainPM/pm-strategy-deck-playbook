@@ -136,7 +136,7 @@ Claude Code will generate a structured `.md` file with:
 - Google Cloud project with Slides API enabled
 - Significant setup time (30-60 minutes)
 
-**Full setup guide:** https://docs.google.com/document/d/1BaHRbUlAbJNhT5KfMs0LwtbxtPTbsCNuC3kA6FaD3JU/edit?usp=sharing
+**Full setup guide:** https://docs.google.com/document/d/1BaHRbUlAbJNhT5KfMs0LwtbxtPTbsCNuC3kA6FaD3JU/edit?tab=t.0
 
 **Once setup is complete:**
 

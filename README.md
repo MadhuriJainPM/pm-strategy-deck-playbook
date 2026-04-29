@@ -20,7 +20,7 @@ The difference is specificity. "WhatsApp customers want better AI" is generic. "
 
 **PATH A (manual):** Claude generates a `.md` spec → you paste it into Gemini in Google Slides → slide created  
 **PATH B (automated):** Claude Code calls Google Slides API directly  
-Full CLI guide: `[ADD CLI GUIDE DOC LINK]` | Example slide: `[ADD SAMPLE SLIDE LINK]`
+Full CLI guide: https://docs.google.com/document/d/1BaHRbUlAbJNhT5KfMs0LwtbxtPTbsCNuC3kA6FaD3JU/edit?tab=t.0
 
 ## What's in this repo
 

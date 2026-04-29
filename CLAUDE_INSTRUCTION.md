@@ -84,7 +84,7 @@ Use this structure:
 
 After generating the spec, you can call the Google Slides API using `.claude/skills/gws-slides-creator/` to create the slide directly in Google Slides.
 
-Reference guide: `[ADD CLI GUIDE LINK]`
+Reference guide: https://docs.google.com/document/d/1BaHRbUlAbJNhT5KfMs0LwtbxtPTbsCNuC3kA6FaD3JU/edit?tab=t.0
 
 ---
 
